@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="nav" class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="/" th:text="#{app.title}">Student Library</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="/" th:text="#{nav.home}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="/books" th:text="#{nav.books}">Books</a></li>
+            </ul>
+            <ul class="navbar-nav align-items-center">
+                <li class="nav-item me-2" sec:authorize="isAuthenticated()">
+                    <span class="navbar-text text-white">
+                        <span th:text="#{nav.welcome}">Welcome</span>,
+                        <b sec:authentication="name">user</b>
+                    </span>
+                </li>
+                <li class="nav-item me-2" sec:authorize="isAuthenticated()">
+                    <form th:action="@{/logout}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-outline-light btn-sm" th:text="#{nav.logout}">Logout</button>
+                    </form>
+                </li>
+                <li class="nav-item me-2" sec:authorize="isAnonymous()">
+                    <a class="btn btn-outline-light btn-sm" href="/login" th:text="#{nav.login}">Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-sm btn-light me-1" th:href="@{${#httpServletRequest.requestURI}(lang='en')}">EN</a>
+                    <a class="btn btn-sm btn-light" th:href="@{${#httpServletRequest.requestURI}(lang='es')}">ES</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+</body>
+</html>
