@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t my-web-app .
+
+      - name: Run container
+        run: docker run -d -p 8081:80 --name my-web my-web-app
+
+      - name: Test page
+        run: |
+          curl --fail --retry 10 --retry-delay 2 --retry-all-errors http://localhost:8081 -o page.html
+          grep "Docker" page.html
+
+      - name: Stop container
+        if: always()
+        run: docker rm -f my-web
